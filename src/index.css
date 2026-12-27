@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Barlow Condensed", sans-serif;
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --canvas-bg: #060d0a;
+  --surface: #0b1612;
+  --surface-elevated: #11211b;
+  --line: rgba(255, 255, 255, 0.1);
+}
+
+html, body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-color: var(--canvas-bg);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+.font-pixel {
+  font-family: "Barlow Condensed", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+canvas.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Pan lento do fundo pixel art (parallax 2D) */
+@keyframes pixelPan {
+  0% { transform: scale(1.12) translateX(-1.6%); }
+  50% { transform: scale(1.12) translateX(1.6%); }
+  100% { transform: scale(1.12) translateX(-1.6%); }
+}
+.animate-pixel-pan {
+  animation: pixelPan 36s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Confete quadradinho subindo (pixel art) */
+@keyframes pixelConfetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.8; }
+  88% { opacity: 0.8; }
+  100% { transform: translateY(-105vh) rotate(340deg); opacity: 0; }
+}
+.animate-pixel-confetti {
+  animation-name: pixelConfetti;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  image-rendering: pixelated;
+}
+
+/* Pulo da comemoração de gol 2D */
+@keyframes goalDanceBounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-9px); }
+  55% { transform: translateY(0); }
+  75% { transform: translateY(-5px); }
+}
+.animate-goal-dance {
+  animation: goalDanceBounce 0.62s ease-in-out infinite;
+}
+
+.pixel-shadow {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pixel-btn {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.pixel-btn:active {
+  transform: scale(0.97) translateY(1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Custom animated mailbox bounce */
+@keyframes mailBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  20% {
+    transform: translateY(-7px) rotate(-6deg);
+  }
+  40% {
+    transform: translateY(-3px) rotate(6deg);
+  }
+  60% {
+    transform: translateY(-5px) rotate(-3deg);
+  }
+  80% {
+    transform: translateY(0) rotate(2deg);
+  }
+}
+
+.animate-mail-bounce {
+  animation: mailBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes stampPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-stamp-pop {
+  animation: stampPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Postal airmail striped border */
+.airmail-border {
+  background: repeating-linear-gradient(
+    -45deg,
+    #dc2626 0px,
+    #dc2626 10px,
+    #f8fafc 10px,
+    #f8fafc 18px,
+    #2563eb 18px,
+    #2563eb 28px,
+    #f8fafc 28px,
+    #f8fafc 36px
+  );
+}
+
+@keyframes titleShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-title-shimmer {
+  background-size: 200% 100%;
+  animation: titleShimmer 6s linear infinite;
+}
+
+@keyframes softRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-rise {
+  animation: softRise 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mail-bounce,
+  .animate-stamp-pop,
+  .animate-title-shimmer,
+  .animate-soft-rise,
+  .animate-pixel-pan,
+  .animate-pixel-confetti,
+  .animate-goal-dance {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+

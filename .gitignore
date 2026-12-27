@@ -1,0 +1,9 @@
+node_modules/
+dist/
+server.js
+.env
+.env.local
+*.log
+
+# Imagens restauradas no build a partir dos .jpg.b64
+src/assets/images/*.jpg
